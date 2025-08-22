@@ -1,0 +1,5 @@
+numpy
+scipy
+matplotlib
+torch       # Only used to load mnist dataset for testing
+torchvision # Only used to load mnist dataset for testing
