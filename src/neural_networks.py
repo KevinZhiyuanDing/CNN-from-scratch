@@ -15,6 +15,27 @@ class NeuralNetwork:
 		"""
 		self.layers = layers
 		self.cost_fn = cost_fn
+		self.training = True
+
+	def train(self):
+		"""
+		Sets the model to training mode (affects layers like Dropout).
+		"""
+		self.training = True
+		for layer in self.layers:
+			if hasattr(layer, "training"):
+				layer.training = True
+		return self
+
+	def eval(self):
+		"""
+		Sets the model to evaluation mode (affects layers like Dropout).
+		"""
+		self.training = False
+		for layer in self.layers:
+			if hasattr(layer, "training"):
+				layer.training = False
+		return self
 
 	def forward(self, X):
 		"""
@@ -63,6 +84,7 @@ class NeuralNetwork:
 			batch_size: Size of each mini-batch
 			verbose: Whether to print progress
 		"""
+		self.train()
 		n_samples = X.shape[0]
 		for epoch in range(epochs):
 			# Shuffle data

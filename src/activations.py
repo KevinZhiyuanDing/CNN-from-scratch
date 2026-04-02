@@ -6,14 +6,12 @@ class Activations:
     Base class for activation functions in neural networks.
     """
 
-    @staticmethod
     def forward(self, X):
         """
         Performs the forward pass of the activation function.
         """        
         raise NotImplementedError
 
-    @staticmethod
     def backward(self, output_grad):
         """
         Performs the backward pass for the activation function.
