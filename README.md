@@ -26,6 +26,7 @@ This project is an implementation of a Convolutional Neural Network built mostly
 ## How to use
 1. Install dependencies:
    ```
+   # Note: torch and torchvision are only used for loading the MNIST dataset.
    pip install numpy matplotlib torch torchvision
    ```
 2. Run the training script:
@@ -59,7 +60,7 @@ The following plot shows the training and validation accuracy and loss per epoch
 - **Batch size**: 64
 - **Learning rate**: 0.01
 - **Epochs**: 10
-- **Data split**: uses the official MNIST train/test split. By default `mnist.py` subsamples **10% of train** and **10% of test**, then splits the (subsampled) train into **train/val = 9:1**. (I don't have a strong GPU to use.)
+- **Data split**: uses the official MNIST train/test split. By default `mnist.py` subsamples **10% of train** and **10% of test**, then splits the (subsampled) train into **train/val = 9:1**.
 
 The plot shows a decrease in the cost function over time, indicating that the model is learning. Both training and validation accuracy improve as the loss decreases, showing that the network is able to generalize to unseen data.
 
